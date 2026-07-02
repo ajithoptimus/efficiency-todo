@@ -12,6 +12,12 @@ export default function TaskInput({ onAdd }) {
     e.preventDefault();
     if (!title.trim()) return;
     
+    // Request notification permission if not already granted/denied (triggered by user gesture)
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+
+    
     onAdd({
       id: crypto.randomUUID(),
       title,
